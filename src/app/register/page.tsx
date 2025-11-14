@@ -1,8 +1,10 @@
 "use client"
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 
 export default function RegisterPage() {
+  const router = useRouter();
   const [form, setForm] = useState({ name: "", email: "", password: "", role: "USER" });
 
 
@@ -14,6 +16,7 @@ export default function RegisterPage() {
       body: JSON.stringify(form),
     });
     alert("User created successfully!");
+    router.push("/login");
   };
 
 
